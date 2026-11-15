@@ -1,0 +1,17 @@
+
+# Python virtual environments
+.venv/
+.venv-py39-backup/
+
+# API keys and environment variables
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Testing cache
+.pytest_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
