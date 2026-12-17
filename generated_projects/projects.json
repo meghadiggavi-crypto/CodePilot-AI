@@ -1,0 +1,12 @@
+{
+    "expense_management_system": {
+        "name": "Expense Management System",
+        "created_at": "Existing project",
+        "status": "Existing"
+    },
+    "inventory_management_system": {
+        "name": "Inventory Management System",
+        "created_at": "Created in CodePilot AI",
+        "status": "New"
+    }
+}

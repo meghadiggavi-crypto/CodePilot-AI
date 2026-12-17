@@ -1,0 +1,5 @@
+{
+    "Are there any specific user authentication or role-based access control requirements needed for the system?": "The system should support user authentication with two roles:\n- Admin: Full access to manage products, categories, suppliers, stock transactions, users and reports.\n- Staff: Access to view products and record stock received or issued. Staff should not be allowed to manage users or change critical system settings.",
+    "Should the system support multiple warehouses or locations, or is it strictly a single-location inventory?": "The initial version should support a single warehouse or location only. The system should be designed in a modular way so that multiple warehouse support can be added in the future.",
+    "Are there any specific fields required for supplier details beyond name, contact person, email, and phone number?": "In addition to supplier name, contact person, email and phone number, maintain:\n- Supplier ID (automatically generated)\n- Business address\n- City and state\n- GSTIN (optional)\n- Payment terms\n- Supplier status (Active/Inactive)\n- Additional notes"
+}

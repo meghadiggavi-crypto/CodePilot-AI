@@ -1,0 +1,121 @@
+{
+    "development_roadmap": [
+        {
+            "phase": "Phase 1: Core Setup and Database",
+            "tasks": [
+                "Initialize SQLite database schema for users, categories, products, suppliers, and stock movements.",
+                "Implement data validation rules and password hashing utility using bcrypt.",
+                "Set up base Streamlit application structure and layout."
+            ],
+            "dependencies": []
+        },
+        {
+            "phase": "Phase 2: Authentication and Access Control",
+            "tasks": [
+                "Implement user login and session state management.",
+                "Enforce role-based access control (RBAC) separating Admin and Staff permissions across modules."
+            ],
+            "dependencies": [
+                "Phase 1: Core Setup and Database"
+            ]
+        },
+        {
+            "phase": "Phase 3: Core Entities (Categories, Suppliers, Products)",
+            "tasks": [
+                "Develop Category Management module for predefined and custom categories.",
+                "Develop Supplier Management module with detailed business attributes.",
+                "Develop Product Management module allowing CRUD operations linked to categories and suppliers."
+            ],
+            "dependencies": [
+                "Phase 2: Authentication and Access Control"
+            ]
+        },
+        {
+            "phase": "Phase 4: Stock Management and Alerts",
+            "tasks": [
+                "Implement Stock Movement Tracking module for stock receipts and issues with automatic quantity updates.",
+                "Add transaction history tracking with user and date logging.",
+                "Implement low-stock threshold configuration and alert displays."
+            ],
+            "dependencies": [
+                "Phase 3: Core Entities (Categories, Suppliers, Products)"
+            ]
+        },
+        {
+            "phase": "Phase 5: Reporting, Dashboard, and Export",
+            "tasks": [
+                "Develop the main dashboard showing total products, stock items, low-stock alerts, and recent movements.",
+                "Implement reporting views for stock availability, low-stock items, and stock movement history.",
+                "Add CSV and PDF export functionality for generated reports."
+            ],
+            "dependencies": [
+                "Phase 4: Stock Management and Alerts"
+            ]
+        }
+    ],
+    "proposed_modules": [
+        {
+            "name": "Database & Storage Module",
+            "purpose": "Manages SQLite connection, schema migrations, and database persistence operations.",
+            "features": [
+                "SQLite connection management",
+                "Schema creation for all tables",
+                "Data integrity constraints and validation"
+            ]
+        },
+        {
+            "name": "Authentication & RBAC Module",
+            "purpose": "Handles secure user authentication and enforces role permissions for Admin and Staff.",
+            "features": [
+                "Secure password hashing with bcrypt",
+                "User login and session state handling",
+                "Role-based UI rendering and feature restriction"
+            ]
+        },
+        {
+            "name": "Category Management Module",
+            "purpose": "Allows management of product categories including predefined and custom entries.",
+            "features": [
+                "View category list",
+                "Add and edit custom categories",
+                "Category association with products"
+            ]
+        },
+        {
+            "name": "Supplier Management Module",
+            "purpose": "Maintains supplier details, contact information, and business attributes.",
+            "features": [
+                "Add, view, edit, and delete suppliers",
+                "Manage supplier status and payment terms",
+                "Associate suppliers with products"
+            ]
+        },
+        {
+            "name": "Product Management Module",
+            "purpose": "Enables CRUD operations for inventory items with pricing and attributes.",
+            "features": [
+                "Add, view, edit, and delete products",
+                "SKU and pricing management",
+                "Minimum stock level configuration"
+            ]
+        },
+        {
+            "name": "Stock Movement & Alert Module",
+            "purpose": "Tracks inventory transactions and enforces low-stock monitoring.",
+            "features": [
+                "Record stock received and stock issued",
+                "Automatic quantity updates preventing negative inventory",
+                "Low-stock alert generation and display"
+            ]
+        },
+        {
+            "name": "Dashboard & Reporting Module",
+            "purpose": "Provides a summary interface and detailed exportable reports.",
+            "features": [
+                "Streamlit dashboard with metrics and recent movements",
+                "Inventory and stock movement report generation",
+                "CSV and PDF export functionality"
+            ]
+        }
+    ]
+}

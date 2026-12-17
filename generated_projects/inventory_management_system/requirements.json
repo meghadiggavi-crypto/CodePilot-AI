@@ -1,0 +1,129 @@
+{
+    "project_summary": "An Inventory Management System designed for small or medium-sized businesses using Python, Streamlit, and SQLite to manage products, categories, suppliers, stock movements, user authentication with role-based access control, and generate reports for single-location operations.",
+    "problem_statement": "Small and medium-sized businesses struggle to efficiently track inventory, monitor stock levels, manage suppliers, control user access, and generate actionable inventory reports without complex enterprise software.",
+    "objectives": [
+        "Provide a secure, user-friendly interface with role-based access control for Admin and Staff users.",
+        "Manage products, categories, suppliers with detailed contact and business attributes, and single-location inventory.",
+        "Automate inventory quantity updates based on stock receipts and issues.",
+        "Alert users when stock levels fall below predefined minimum thresholds.",
+        "Generate and export comprehensive inventory and stock movement reports in CSV and PDF formats."
+    ],
+    "functional_requirements": [
+        {
+            "id": "FR-01",
+            "requirement": "Product Management",
+            "priority": "High",
+            "description": "Users must be able to add, view, edit, and delete products with details including product name, SKU, description, category, purchase price, selling price, and available quantity."
+        },
+        {
+            "id": "FR-02",
+            "requirement": "Category Management",
+            "priority": "Medium",
+            "description": "Users must be able to manage product categories, supporting both predefined and custom categories."
+        },
+        {
+            "id": "FR-03",
+            "requirement": "Stock Movement Tracking",
+            "priority": "High",
+            "description": "Users must be able to record stock received and stock issued, which automatically updates the available inventory quantities."
+        },
+        {
+            "id": "FR-04",
+            "requirement": "Low-Stock Alerts",
+            "priority": "High",
+            "description": "The system must allow setting minimum stock levels per product and generate low-stock alerts."
+        },
+        {
+            "id": "FR-05",
+            "requirement": "Supplier Management",
+            "priority": "Medium",
+            "description": "The system must maintain supplier details including supplier ID, name, contact person, email, phone number, business address, city, state, optional GSTIN, payment terms, status (Active/Inactive), and notes, allowing association with products."
+        },
+        {
+            "id": "FR-06",
+            "requirement": "Inventory Reporting and Export",
+            "priority": "High",
+            "description": "The system must generate reports on stock availability, low-stock items, and stock movement history, with options to export in CSV and PDF formats."
+        },
+        {
+            "id": "FR-07",
+            "requirement": "Dashboard and Navigation",
+            "priority": "Medium",
+            "description": "The application must feature a clear dashboard, intuitive navigation, and a user-friendly interface."
+        },
+        {
+            "id": "FR-08",
+            "requirement": "User Authentication and Role-Based Access Control",
+            "priority": "High",
+            "description": "The system must support user authentication with two roles: Admin (full access to manage products, categories, suppliers, stock transactions, users, and reports) and Staff (access to view products and record stock received or issued)."
+        },
+        {
+            "id": "FR-9",
+            "requirement": "1. **Product Categories:** Retain predefined product categories and allow Admin users to create, edit and manage custom categories.\n\n2. **User Roles and Permissions:** Implement Admin and Staff roles. Admin users should have full access to all features. Staff users should be able to view products and record stock received or issued, but should not manage users or critical system settings.\n\n3. **Stock Management:** Maintain an accurate stock movement history with transaction date, product, quantity, transaction type (received or issued), and user responsible.\n\n4. **Low-Stock Alerts:** Allow Admin users to configure minimum stock levels for each product. Display alerts when available stock reaches or falls below the minimum level.\n\n5. **Data Integrity:** Validate all inputs and prevent stock quantities from becoming negative. Maintain consistent inventory records when products or stock transactions are updated or deleted.\n\n6. **Reporting:** Provide clear reports for current stock, low-stock products and stock movement history, with CSV and PDF export options.\n\n7. **Database:** Use SQLite for persistent storage. Organize the database and application code so that future enhancements, such as multiple warehouse support, can be added without major changes.\n\n8. **User Interface:** Provide a clean dashboard showing total products, total stock items, low-stock alerts and recent stock movements. Keep navigation simple and consistent.",
+            "description": "1. **Product Categories:** Retain predefined product categories and allow Admin users to create, edit and manage custom categories.\n\n2. **User Roles and Permissions:** Implement Admin and Staff roles. Admin users should have full access to all features. Staff users should be able to view products and record stock received or issued, but should not manage users or critical system settings.\n\n3. **Stock Management:** Maintain an accurate stock movement history with transaction date, product, quantity, transaction type (received or issued), and user responsible.\n\n4. **Low-Stock Alerts:** Allow Admin users to configure minimum stock levels for each product. Display alerts when available stock reaches or falls below the minimum level.\n\n5. **Data Integrity:** Validate all inputs and prevent stock quantities from becoming negative. Maintain consistent inventory records when products or stock transactions are updated or deleted.\n\n6. **Reporting:** Provide clear reports for current stock, low-stock products and stock movement history, with CSV and PDF export options.\n\n7. **Database:** Use SQLite for persistent storage. Organize the database and application code so that future enhancements, such as multiple warehouse support, can be added without major changes.\n\n8. **User Interface:** Provide a clean dashboard showing total products, total stock items, low-stock alerts and recent stock movements. Keep navigation simple and consistent.",
+            "priority": "High"
+        },
+        {
+            "id": "FR-10",
+            "requirement": "Review and improve the existing Database & Storage Module without changing its overall architecture.\n\nMake the following corrections:\n\n1. Remove the insecure hardcoded default Admin password. Implement a secure initial Admin password setup and require a password change on first login.\n2. Preserve stock movement history. Do not automatically delete stock movement records when a product is deleted. Use an appropriate restriction or inactive-product approach.\n3. Ensure future stock operations can update product quantities and stock movement records atomically using database transactions.\n4. Remove redundant transaction commits and centralize commit and rollback handling in the database connection context manager.\n5. Handle SQLite connection errors appropriately.\n6. Preserve all existing tables, fields, constraints, and predefined category seeding unless a change is necessary for these corrections.\n7. Return the complete corrected database.py file, not partial code.\n\nDo not generate any other modules.",
+            "description": "Review and improve the existing Database & Storage Module without changing its overall architecture.\n\nMake the following corrections:\n\n1. Remove the insecure hardcoded default Admin password. Implement a secure initial Admin password setup and require a password change on first login.\n2. Preserve stock movement history. Do not automatically delete stock movement records when a product is deleted. Use an appropriate restriction or inactive-product approach.\n3. Ensure future stock operations can update product quantities and stock movement records atomically using database transactions.\n4. Remove redundant transaction commits and centralize commit and rollback handling in the database connection context manager.\n5. Handle SQLite connection errors appropriately.\n6. Preserve all existing tables, fields, constraints, and predefined category seeding unless a change is necessary for these corrections.\n7. Return the complete corrected database.py file, not partial code.\n\nDo not generate any other modules.",
+            "priority": "High"
+        }
+    ],
+    "non_functional_requirements": [
+        {
+            "id": "NFR-01",
+            "requirement": "Data Persistence",
+            "priority": "High",
+            "description": "The application must use SQLite for persistent data storage."
+        },
+        {
+            "id": "NFR-02",
+            "requirement": "Maintainability",
+            "priority": "Medium",
+            "description": "The codebase must keep modules separate and maintainable, with modular design to allow future expansion to multi-warehouse support."
+        },
+        {
+            "id": "NFR-03",
+            "requirement": "Security",
+            "priority": "High",
+            "description": "User passwords must be securely hashed and stored, and role-based permissions must be enforced across application features."
+        }
+    ],
+    "assumptions": [
+        "The application is intended for single-user or small-team browser usage via Streamlit.",
+        "PDF and CSV report generation will be handled locally on the server/client running the Streamlit app.",
+        "The initial version strictly supports a single warehouse or location."
+    ],
+    "constraints": [
+        "Must be built using Python and Streamlit.",
+        "Must use SQLite for data storage."
+    ],
+    "technology_recommendations": [
+        "Python",
+        "Streamlit",
+        "SQLite",
+        "Pandas",
+        "ReportLab or FPDF (for PDF generation)",
+        "bcrypt (for password hashing)"
+    ],
+    "dependencies": [
+        {
+            "dependency": "FR-03 depends on FR-01 and FR-02 (Products and Categories must exist to record stock movements).",
+            "type": "Functional"
+        },
+        {
+            "dependency": "FR-05 depends on FR-01 (Products must exist to associate with suppliers, or vice versa).",
+            "type": "Functional"
+        },
+        {
+            "dependency": "FR-06 depends on FR-01, FR-03, and FR-04 (Reports require product, stock movement, and low-stock data).",
+            "type": "Functional"
+        },
+        {
+            "dependency": "FR-08 depends on secure session management within Streamlit to enforce Admin vs Staff boundaries.",
+            "type": "Functional"
+        }
+    ],
+    "clarification_questions": []
+}
