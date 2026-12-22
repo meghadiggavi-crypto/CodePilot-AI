@@ -21,6 +21,7 @@ from agents.code_generator import (
 from agents.code_reviewer import review_generated_code
 from agents.integration_agent import integrate_project
 from agents.test_runner import run_project_tests
+from agents.debugging_agent import analyse_test_failures
 approved = False
 
 # ============================================
@@ -1067,6 +1068,54 @@ if (
                                 f"{item['file']}: "
                                 f"{item['status']} - {item['message']}"
                             )
+
+                    # Analyse failures using Debugging Agent
+                    if test_result["status"] == "FAIL":
+
+                        debugging_result = analyse_test_failures(
+                            client=client,
+                            project_path=str(project_dir),
+                            test_results=test_result
+                        )
+
+                        save_project_json(
+                            "debugging_result.json",
+                            debugging_result
+                        )
+
+                        st.session_state.debugging_result = (
+                            debugging_result
+                        )
+
+                        st.subheader("Debugging Analysis")
+
+                        st.write(
+                            debugging_result.get(
+                                "debugging_summary", ""
+                            )
+                        )
+
+                        st.subheader("Proposed Fixes")
+
+                        for fix in debugging_result.get(
+                            "proposed_fixes", []
+                        ):
+                            st.write("File:", fix.get("file_path"))
+                            st.write("Issue:", fix.get("issue"))
+                            st.write(
+                                "Explanation:",
+                                fix.get("explanation")
+                            )
+
+                            st.code(
+                                fix.get("corrected_code", ""),
+                                language="python"
+                            )
+
+                        st.info(
+                            "Review the proposed corrections before "
+                            "making any changes to project files."
+                        )
 
 
                     save_project_json(
