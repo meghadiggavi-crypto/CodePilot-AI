@@ -19,6 +19,8 @@ from agents.code_generator import (
 )
 
 from agents.code_reviewer import review_generated_code
+from agents.integration_agent import integrate_project
+from agents.test_runner import run_project_tests
 approved = False
 
 # ============================================
@@ -849,6 +851,21 @@ for module in modules
                         save_modules_to_storage(
                             st.session_state.generated_modules
                         )
+                        newly_saved_files = save_generated_files(
+                            result,
+                            active_project_name,
+                            project_id=st.session_state.active_project_id
+                        )
+
+                        st.session_state.generated_files = (
+                            st.session_state.get("generated_files", [])
+                            + newly_saved_files
+                        )
+
+                        save_project_json(
+                            "generated_files.json",
+                            st.session_state.generated_files
+                        )
 
                         # Save the actual source code files
                         newly_saved_files = save_generated_files(
@@ -954,7 +971,133 @@ for module in modules
 
     else:
         st.success("All project modules have been generated!")
+# ============================================
+# STEP 5: SOFTWARE INTEGRATION
+# ============================================
 
+if (
+    module_names
+    and all(
+        name in st.session_state.generated_modules
+        for name in module_names
+    )
+):
+
+    st.divider()
+    st.header("6. Software Integration")
+
+    st.write(
+        "All modules are generated. Prepare the main application."
+    )
+
+    if st.button("Integrate Project", type="primary"):
+
+        generated_files = st.session_state.get(
+            "generated_files", []
+        )
+
+        if not generated_files:
+            st.error(
+                "No generated source files found. "
+                "Please check module file generation."
+            )
+
+        else:
+            with st.spinner("Integrating project modules..."):
+
+                try:
+                    integration_result = integrate_project(
+                        client=client,
+                        project_name=active_project_name,
+                        approved_requirements=analysis,
+                        generated_files=generated_files
+                    )
+
+                    project_dir = get_project_dir()
+                    project_dir.mkdir(
+                        parents=True,
+                        exist_ok=True
+                    )
+
+                    app_file = (
+                        project_dir
+                        / integration_result["main_application"]["file_name"]
+                    )
+
+                    app_file.write_text(
+                        integration_result["main_application"]["code"],
+                        encoding="utf-8"
+                    )
+
+                    # Run automatic syntax tests
+                    test_result = run_project_tests(
+                        str(project_dir)
+                    )
+
+                    # Save test results
+                    save_project_json(
+                        "test_results.json",
+                        test_result
+                    )
+
+                    st.session_state.test_result = test_result
+
+                    # Display test summary
+                    st.subheader("Automatic Test Results")
+
+                    if test_result["status"] == "PASS":
+                        st.success(
+                            f"All {test_result['total_files']} Python "
+                            "files passed the syntax checks."
+                        )
+                    else:
+                        st.warning(
+                            f"{test_result['failed_files']} file(s) "
+                            "failed or had errors."
+                        )
+
+                    # Display individual file results
+                    for item in test_result["results"]:
+                        if item["status"] == "PASS":
+                            st.success(
+                                f"{item['file']}: PASS"
+                            )
+                        else:
+                            st.error(
+                                f"{item['file']}: "
+                                f"{item['status']} - {item['message']}"
+                            )
+
+
+                    save_project_json(
+                        "integration_result.json",
+                        integration_result
+                    )
+
+                    st.session_state.integration_result = (
+                        integration_result
+                    )
+
+                    st.success(
+                        f"Integration entry point created: {app_file}"
+                    )
+
+                except Exception as error:
+                    st.error(f"Integration failed: {error}")
+
+
+if st.session_state.get("integration_result"):
+
+    result = st.session_state.integration_result
+
+    st.subheader("Integration Summary")
+    st.write(result.get("integration_summary", ""))
+
+    st.subheader("Integration Issues")
+    st.write(result.get("integration_issues", []))
+
+    st.subheader("Integration Notes")
+    st.write(result.get("integration_notes", []))
         
     
 # ============================================
