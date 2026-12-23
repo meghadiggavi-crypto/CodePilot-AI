@@ -6,6 +6,8 @@ import re
 import streamlit as st
 from dotenv import load_dotenv
 from google import genai
+from pathlib import Path
+import shutil
 
 from agents.requirement_analyst import (
     analyze_requirements,
@@ -1147,7 +1149,93 @@ if st.session_state.get("integration_result"):
 
     st.subheader("Integration Notes")
     st.write(result.get("integration_notes", []))
-        
+ 
+# Human approval and application of debugging fixes
+if st.session_state.get("debugging_result"):
+
+    debugging_result = st.session_state.debugging_result
+    proposed_fixes = debugging_result.get("proposed_fixes", [])
+
+    st.divider()
+    st.subheader("Human Review and Code Fix Approval")
+
+    if not proposed_fixes:
+        st.info("No code corrections are currently pending.")
+    else:
+        project_root = Path(get_project_dir()).resolve()
+
+        for index, fix in enumerate(proposed_fixes):
+
+            st.markdown(f"### Proposed Fix {index + 1}")
+
+            file_path = fix.get("file_path", "")
+            corrected_code = fix.get("corrected_code", "")
+
+            st.write("**File:**", file_path)
+            st.write("**Issue:**", fix.get("issue", ""))
+            st.write("**Explanation:**", fix.get("explanation", ""))
+
+            st.code(corrected_code, language="python")
+
+            if st.button(
+                f"Approve & Apply Fix {index + 1}",
+                key=f"approve_fix_{index}"
+            ):
+
+                try:
+                    if not file_path or not corrected_code:
+                        raise ValueError(
+                            "File path or corrected code is missing."
+                        )
+
+                    target = Path(file_path)
+
+                    if not target.is_absolute():
+                        target = target.resolve()
+
+                        if not target.is_relative_to(project_root):
+                            target = (project_root / file_path).resolve()
+
+                    if not target.is_relative_to(project_root):
+                        raise ValueError(
+                            "The proposed file is outside the project folder."
+                        )
+
+                    if not target.is_file():
+                        raise FileNotFoundError(
+                            f"Target file not found: {target}"
+                        )
+
+                    backup_path = target.with_name(
+                        target.name + ".before_fix.bak"
+                    )
+
+                    shutil.copy2(target, backup_path)
+
+                    target.write_text(
+                        corrected_code,
+                        encoding="utf-8"
+                    )
+
+                    st.success(
+                        f"Approved fix applied to {target.name}. "
+                        f"Backup saved as {backup_path.name}."
+                    )
+
+                    debugging_result["proposed_fixes"].pop(index)
+
+                    st.session_state.debugging_result = debugging_result
+
+                    save_project_json(
+                        "debugging_result.json",
+                        debugging_result
+                    )
+
+                    st.rerun()
+
+                except Exception as error:
+                    st.error(f"Could not apply fix: {error}")
+       
     
 # ============================================
 # DISPLAY GENERATED MODULES IN HORIZONTAL TABS
