@@ -23,6 +23,7 @@ from agents.code_generator import (
 from agents.code_reviewer import review_generated_code
 from agents.integration_agent import integrate_project
 from agents.test_runner import run_project_tests
+from agents.test_generator import generate_project_tests
 from agents.debugging_agent import analyse_test_failures
 approved = False
 
@@ -1031,7 +1032,17 @@ if (
                         integration_result["main_application"]["code"],
                         encoding="utf-8"
                     )
+                    # Automatically generate functional tests
+                    test_generation_result = generate_project_tests(
+                        client=client,
+                        project_path=str(project_dir),
+                        approved_requirements=analysis
+                    )
 
+                    st.success(
+                        f"Generated {test_generation_result['total_test_files']} "
+                        "functional test file(s)."
+                )      
                     # Run automatic syntax tests
                     test_result = run_project_tests(
                         str(project_dir)
@@ -1235,6 +1246,23 @@ if st.session_state.get("debugging_result"):
 
                 except Exception as error:
                     st.error(f"Could not apply fix: {error}")
+            if st.button(
+                f"Reject Fix {index + 1}",
+                key=f"reject_fix_{index}"
+            ):
+
+                debugging_result["proposed_fixes"].pop(index)
+
+                st.session_state.debugging_result = debugging_result
+
+                save_project_json(
+                    "debugging_result.json",
+                    debugging_result
+                )
+
+                st.info("Proposed fix rejected. No project files were changed.")
+
+                st.rerun()
        
     
 # ============================================

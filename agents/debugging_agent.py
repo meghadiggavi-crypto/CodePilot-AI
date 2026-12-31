@@ -64,23 +64,58 @@ def analyse_test_failures(
             "requires_human_approval": False
         }
 
+
+    import os
+
     failed_results = [
         item for item in test_results.get("results", [])
         if item.get("status") != "PASS"
     ]
 
-    if not failed_results:
+    functional_result = test_results.get("functional_tests", {})
+
+    functional_failed = functional_result.get("status") in ["FAIL", "ERROR"]
+
+    if not failed_results and not functional_failed:
         raise ValueError("No failure details were provided.")
 
+    failure_details = {
+        "syntax_failures": failed_results,
+        "functional_test_failure": functional_result if functional_failed else {}
+    }
+
     source_files = []
+    files_to_read = set()
 
+    # Include files that failed syntax checks.
     for item in failed_results:
-
         file_path = item.get("file")
 
-        if not file_path:
-            continue
+        if file_path:
+            if os.path.isfile(file_path):
+                files_to_read.add(os.path.abspath(file_path))
+            else:
+                candidate = os.path.join(project_path, file_path)
+                if os.path.isfile(candidate):
+                    files_to_read.add(os.path.abspath(candidate))
 
+    # For functional test failures, inspect project source files.
+    if functional_failed:
+        for root, dirs, files in os.walk(project_path):
+            dirs[:] = [
+                d for d in dirs
+                if d not in [
+                    "__pycache__", ".venv", "venv", ".git", "tests"
+                ]
+            ]
+
+            for filename in files:
+                if filename.endswith(".py"):
+                    files_to_read.add(
+                        os.path.abspath(os.path.join(root, filename))
+                    )
+
+    for file_path in sorted(files_to_read):
         try:
             with open(file_path, "r", encoding="utf-8") as file:
                 source_code = file.read()
@@ -97,14 +132,14 @@ def analyse_test_failures(
             })
 
     if not source_files:
-        raise ValueError("Could not read any failed source files.")
+        raise ValueError("Could not read any project source files.")
 
     prompt = f"""
 PROJECT PATH:
 {project_path}
 
-TEST RESULTS:
-{json.dumps(failed_results, indent=2)}
+TEST FAILURE DETAILS:
+{json.dumps(failure_details, indent=2)}
 
 SOURCE FILES:
 {json.dumps(source_files, indent=2)}

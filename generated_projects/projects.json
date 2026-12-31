@@ -8,5 +8,10 @@
         "name": "Inventory Management System",
         "created_at": "Created in CodePilot AI",
         "status": "New"
+    },
+    "library_management_system": {
+        "name": "Library Management System",
+        "created_at": "Created in CodePilot AI",
+        "status": "New"
     }
 }
