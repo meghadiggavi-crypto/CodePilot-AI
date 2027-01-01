@@ -6,6 +6,10 @@ CodePilot AI is an AI-powered software development platform that transforms natu
 
 Rather than acting as a programming tutor or general-purpose chatbot, CodePilot AI aims to automate key stages of the software development lifecycle through specialised AI agents, with human approval retained for important decisions.
 
+## Application Preview
+
+![CodePilot AI Home Screen](screenshots/codepilot-home.png)
+
 ## Key Features
 
 - **Requirement Analysis:** Analyses software requirements and identifies areas that need clarification.
