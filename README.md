@@ -8,7 +8,20 @@ Rather than acting as a programming tutor or general-purpose chatbot, CodePilot 
 
 ## Application Preview
 
+### CodePilot AI Home Screen
 ![CodePilot AI Home Screen](screenshots/codepilot-home.png)
+
+### Saved Projects Dashboard
+![My Projects](screenshots/projects-dashboard.png)
+
+### Inventory Management – Requirement Analysis
+![Requirement Analysis](screenshots/inventory-requirements.png)
+
+### Software Requirement Analysis
+![Software Requirement Analysis](screenshots/inventory-analysis.png)
+
+### Development Roadmap and Planned Modules
+![Development Roadmap](screenshots/inventory-roadmap.png)
 
 ## Key Features
 
